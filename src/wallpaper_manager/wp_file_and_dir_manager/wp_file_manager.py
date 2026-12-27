@@ -10,56 +10,20 @@ valid_file_extensions = (".jpg", ".jpeg", ".png", ".gif", ".webp", ".bmp", ".tif
 # Python's in already checks for substrings.  I think there's a good argument for either one.
 
 
-test_path = Path("/home/michael/Pictures/Wallpaper/Unsorted_wallpaper/") #for testing purposes only.
 
-#Ouput is a little wonky.  Subdirectories print their output seperately.  Need a way to combine all iterations of a run into one output.
-def file_inventory(directory):
+def file_inventory(directory: Path) -> list:
     valid_files = []
-    for file in directory.iterdir():
-        if file.is_dir():
-            file_inventory(file)
-        else:
-            if any(extension in str(file) for extension in valid_file_extensions):
-                valid_files.append(file)
 
-    print(f"MAIN VALID FILES: {valid_files}\n")
+    for extension in valid_file_extensions:
+        for file in directory.rglob(f"*{extension}"):
+            valid_files.append(file)
+
+#ENABLE NEXT TWO PRINT LINES FOR TESTING
+    #print(f"NUMBER of IMAGES FOUND: {len(valid_files)}\n")
+    #print(f"LIST of VALID FILES: {valid_files}\n")
+
     return valid_files
 
-
-
-#Version 2 that I'm working on.
-"""
-def file_inventory(directory):
-    valid_files = []
-    dirs = []
-    for folder in directory.iterdir():
-        if folder.is_dir():
-            dirs.append(folder)
-
-
-    for dir in dirs:
-        for file in Path(str(dir)).iterdir():
-            if any(extension in str(file) for extension in valid_file_extensions):
-                valid_files.append(file)
-
-    print(f"MAIN VALID FILES: {valid_files}\n")
-    return valid_files
-"""
-
-
-
+#NEXT TWO LINES FOR TESTING PURPOSES ONLY
+#test_path = Path("/home/michael/Pictures/Wallpaper/Unsorted_wallpaper/")
 #file_inventory(test_path)
-
-
-
-def file_inventory_wrapper(directory):
-    wrapper_valid_files = []
-
-    #wrapper_valid_files.extend(file_inventory(directory))
-    for result in file_inventory(directory):
-        wrapper_valid_files.append(result)
-
-    print(f"WRAPPER VALID FILES: {wrapper_valid_files}")
-
-
-file_inventory_wrapper(test_path)
