@@ -1,3 +1,4 @@
+from datetime import datetime
 from pathlib import Path
 
 #REPLACE WITH USER DEFINED VARIABLE
@@ -19,3 +20,8 @@ def wallpaper_repository_check(dir: str):
 
 
 #wallpaper_repository_check()
+"""
+trashpath = Path("/home/michael/Pictures/Wallpaper/TRASH_wallpaper/")
+def trash_folder_cleanup(trashpath):
+    for items in trashpath.iterdir():
+        if """

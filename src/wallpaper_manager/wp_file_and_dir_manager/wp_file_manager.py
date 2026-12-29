@@ -1,21 +1,24 @@
 from pathlib import Path
 
+#from wallpaper_manager.wp_constant_and_settings.constants import VALID_FILE_EXTENSIONS
+
 #from constants.constants import VALID_FILE_EXTENSIONS  - Fix this later.
 #
-valid_file_extensions = (".jpg", ".jpeg", ".png", ".gif", ".webp", ".bmp", ".tiff", ".tif", ".heic", ".heif", ".avif")
+#valid_file_extensions = (".jpg", ".jpeg", ".png", ".gif", ".webp", ".bmp", ".tiff", ".tif", ".heic", ".heif", ".avif")
 
 # use this:    https://www.w3schools.com/python/ref_string_endswith.asp
 # maybe not.  Try using any() instead.
 # Are you sure?  Could looping through valid file extensions and using endswith be more efficient?
 # Python's in already checks for substrings.  I think there's a good argument for either one.
+# The answer is neither.  rglob has a built-in filter.
 
 
-
-def file_inventory(directory: Path) -> list:
+def file_inventory(directory: str, extensions:tuple) -> list:
     valid_files = []
 
-    for extension in valid_file_extensions:
-        for file in directory.rglob(f"*{extension}"):
+
+    for extension in extensions:
+        for file in Path(directory).rglob(f"*{extension}"):
             valid_files.append(file)
 
 #ENABLE NEXT TWO PRINT LINES FOR TESTING
@@ -24,6 +27,4 @@ def file_inventory(directory: Path) -> list:
 
     return valid_files
 
-#NEXT TWO LINES FOR TESTING PURPOSES ONLY
-#test_path = Path("/home/michael/Pictures/Wallpaper/Unsorted_wallpaper/")
 #file_inventory(test_path)
