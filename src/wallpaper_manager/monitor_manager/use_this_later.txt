@@ -1,0 +1,74 @@
+This code will be useful for fitting wallpapers to monitors.
+
+class Rectangle:
+    def edges(self):
+        raise NotImplementedError
+
+    def overlaps(self, other):
+        self_edges = list(self.edges())
+        other_edges = list(other.edges())
+
+        self_x_min = self_edges[0]
+        self_y_min = self_edges[1]
+        self_x_max = self_edges[2]
+        self_y_max = self_edges[3]
+
+        other_x_min = other_edges[0]
+        other_y_min = other_edges[1]
+        other_x_max = other_edges[2]
+        other_y_max = other_edges[3]
+
+        if isinstance(self, SizeRectangle):
+            if self.width == 0 or self.height == 0:
+                return False
+        elif isinstance(other, SizeRectangle):
+            if other.width == 0 or other.height == 0:
+                return False
+
+        return bool(self_x_min < other_x_max and self_x_max > other_x_min) and bool(self_y_min < other_y_max and self_y_max > other_y_min)
+
+
+
+
+"""
+        if self_x_min >= other_x_max or self_x_max <= other_x_min:
+            x_overlap = False
+        else:
+            x_overlap = True
+
+        if self_y_min >= other_y_max or self_y_max <= other_y_min:
+            y_overlap = False
+        else:
+            y_overlap = True
+
+        print(f"X Overlap: {x_overlap}")
+        print(f"Y Overlap: {y_overlap}")
+
+
+
+        if x_overlap is True and y_overlap is True:
+            return True
+        else:
+            return False
+"""
+
+class CornerRectangle(Rectangle):
+    def __init__(self, x1, y1, x2, y2):
+        self.x1 = x1
+        self.y1 = y1
+        self.x2 = x2
+        self.y2 = y2
+
+    def edges(self):
+        return min(self.x1, self.x2), min(self.y1, self.y2), max(self.x1, self.x2), max(self.y1, self.y2)
+
+
+class SizeRectangle(Rectangle):
+    def __init__(self, x, y, width, height):
+        self.x = x
+        self.y = y
+        self.width = width
+        self.height = height
+
+    def edges(self):
+        return self.x, self.y, self.x + self.width, self.y + self.height
